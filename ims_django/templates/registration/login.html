@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="card narrow">
+  <h2>Admin Login</h2>
+  <p>Only admin users need to log in. Customers can order as guests.</p>
+  <form method="post" class="form-grid">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Login</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="card">
+  <h2>Admin Supplier Management</h2>
+
+  {% if messages %}
+    {% for message in messages %}
+      <p class="success">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+
+  <h3>{% if editing %}Update Supplier: {{ editing_item.name }}{% else %}Add New Supplier{% endif %}</h3>
+  <form method="post" class="form-grid">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="inline-form">
+      <button type="submit">{% if editing %}Update Supplier{% else %}Add Supplier{% endif %}</button>
+      {% if editing %}
+        <a class="button" href="{% url 'admin-suppliers' %}">Cancel Edit</a>
+      {% endif %}
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <h3>Existing Suppliers</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Contact</th>
+        <th>Email</th>
+        <th>Address</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for supplier in suppliers %}
+      <tr>
+        <td>{{ supplier.id }}</td>
+        <td>{{ supplier.name }}</td>
+        <td>{{ supplier.contact_number }}</td>
+        <td>{{ supplier.email }}</td>
+        <td>{{ supplier.address }}</td>
+        <td><a class="button" href="{% url 'admin-supplier-edit' supplier.id %}">Edit</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">No suppliers found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="card narrow">
+  <h2>Guest Checkout</h2>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="post" class="form-grid">
+    {% csrf_token %}
+    <label>Name *</label>
+    <input type="text" name="customer_name" required>
+
+    <label>Email *</label>
+    <input type="email" name="customer_email" required>
+
+    <label>Phone</label>
+    <input type="text" name="customer_phone">
+
+    <p class="total">Payable Total: {{ total }}</p>
+    <button type="submit">Place Order</button>
+  </form>
+</section>
+{% endblock %}

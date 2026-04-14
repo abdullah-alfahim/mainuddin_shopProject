@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="card">
+  <h2>Guest Shopping</h2>
+  <p>No account needed. Add items to cart and place order as guest.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Category</th>
+        <th>Supplier</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for product in products %}
+        <tr>
+          <td>{{ product.name }}</td>
+          <td>{{ product.category.name }}</td>
+          <td>{{ product.supplier.name }}</td>
+          <td>{{ product.price }}</td>
+          <td>{{ product.stock_quantity }}</td>
+          <td>
+            {% if product.stock_quantity > 0 %}
+              <form method="post" action="{% url 'cart-add' product.id %}" class="inline-form">
+                {% csrf_token %}
+                <input type="number" name="quantity" min="1" max="{{ product.stock_quantity }}" value="1">
+                <button type="submit">Add</button>
+              </form>
+            {% else %}
+              <span class="muted">Out of stock</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6">No products found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

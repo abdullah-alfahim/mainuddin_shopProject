@@ -1,0 +1,63 @@
+Green University of Bangladesh
+Department of Computer Science and Engineering (CSE)
+Faculty of Sciences and Engineering
+Semester: (Spring, Year:2026), B.Sc. in CSE (Day)
+
+Project Proposal Report
+Course Title: Database Lab
+Course Code: CSE 210 Section: 242_D4
+Project Name: Inventory Management System
+
+Student Details
+Name: Md. Main Uddin Hossain
+ID: 242002072
+
+Lab Date: 04-03-2026
+Submission Date: 25-03-2026
+Course Teacher's Name: Feroza Naznin
+
+Project Proposal Report Status
+Marks: .................................... Signature: .....................
+Comments: .................................. Date: ..........................
+
+1. Introduction
+The Inventory Management System (IMS) is a database-driven application designed to track goods
+across a supply chain or within a single business location. It manages the journey of products
+from the supplier to the warehouse and ultimately to the customer. This system aims to automate
+stock tracking, reduce human error, and ensure that a business never runs out of essential items.
+
+2. Objectives
+- To maintain a centralized record of all products, categories, and suppliers.
+- To automate the calculation of current stock levels after every sale.
+- To provide low stock alerts to prevent inventory shortages.
+- To generate sales reports and analyze business performance using SQL queries.
+
+3. Proposed Database Schema
+The system consists of five core tables in 3NF:
+- Categories
+- Suppliers
+- Products
+- Orders
+- Order_Details
+
+4. Entity-Relationship Overview
+- One-to-Many: One Category has many Products.
+- One-to-Many: One Supplier provides multiple Products.
+- Many-to-Many: Orders and Products are connected via Order_Details.
+
+5. Key Features and Functionalities
+- Data consistency with foreign keys.
+- Automated stock updates using SQL triggers.
+- Advanced reporting with joins and aggregate functions.
+
+6. Tools and Technologies
+- Framework: Django
+- Database: SQLite (development), compatible with MySQL/PostgreSQL in future
+- Query Language: SQL
+
+7. Conclusion
+The implemented Inventory Management System provides a robust framework for managing business
+assets efficiently and demonstrates practical application of normalization, relational constraints,
+and automated database procedures.
+
+---------------------------- End ----------------------------

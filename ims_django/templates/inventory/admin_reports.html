@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="card">
+  <h2>Advanced Reports</h2>
+
+  <h3>Monthly Sales Summary</h3>
+  <table>
+    <thead><tr><th>Year</th><th>Month</th><th>Orders</th><th>Total Sales</th></tr></thead>
+    <tbody>
+      {% for row in monthly_sales %}
+      <tr>
+        <td>{{ row.order_date__year }}</td>
+        <td>{{ row.order_date__month }}</td>
+        <td>{{ row.count }}</td>
+        <td>{{ row.total }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4">No sales data.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h3>Supplier Performance</h3>
+  <table>
+    <thead><tr><th>Supplier</th><th>Total Units</th><th>Total Sales</th><th>Average Unit Price</th></tr></thead>
+    <tbody>
+      {% for row in supplier_performance %}
+      <tr>
+        <td>{{ row.product__supplier__name }}</td>
+        <td>{{ row.total_units }}</td>
+        <td>{{ row.total_sales }}</td>
+        <td>{{ row.avg_unit_price }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4">No supplier data.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h3>Low Stock Alert</h3>
+  <table>
+    <thead><tr><th>Product</th><th>Stock</th><th>Minimum</th></tr></thead>
+    <tbody>
+      {% for product in low_stock_products %}
+      <tr>
+        <td>{{ product.name }}</td>
+        <td>{{ product.stock_quantity }}</td>
+        <td>{{ product.minimum_stock }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="3">No low stock products.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

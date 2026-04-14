@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="card narrow">
+  <h2>Order Placed Successfully</h2>
+  <p>Thank you for your order.</p>
+  <p><strong>Order ID:</strong> {{ order.id }}</p>
+  <p><strong>Name:</strong> {{ order.customer_name }}</p>
+  <p><strong>Email:</strong> {{ order.customer_email }}</p>
+  <a class="button" href="{% url 'shop' %}">Continue Shopping</a>
+</section>
+{% endblock %}

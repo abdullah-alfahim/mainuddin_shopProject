@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="card">
+  <h2>Your Cart</h2>
+  {% if items %}
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Qty</th>
+          <th>Unit Price</th>
+          <th>Subtotal</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.product.price }}</td>
+            <td>{{ item.subtotal }}</td>
+            <td><a class="button danger" href="{% url 'cart-remove' item.product.id %}">Remove</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="total">Total: {{ total }}</p>
+    <a class="button" href="{% url 'checkout' %}">Proceed to Checkout</a>
+  {% else %}
+    <p>Your cart is empty.</p>
+  {% endif %}
+</section>
+{% endblock %}

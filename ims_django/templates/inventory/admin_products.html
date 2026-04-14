@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="card">
+  <h2>Admin Product Management</h2>
+  <p>Add new products or update existing products from this page.</p>
+
+  {% if messages %}
+    {% for message in messages %}
+      <p class="success">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+
+  <h3>{% if editing %}Update Product: {{ editing_product.name }}{% else %}Add New Product{% endif %}</h3>
+  <form method="post" class="form-grid">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="inline-form">
+      <button type="submit">{% if editing %}Update Product{% else %}Add Product{% endif %}</button>
+      {% if editing %}
+        <a class="button" href="{% url 'admin-products' %}">Cancel Edit</a>
+      {% endif %}
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <h3>Existing Products</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Supplier</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Min Stock</th>
+        <th>Barcode</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for product in products %}
+      <tr>
+        <td>{{ product.id }}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.category.name }}</td>
+        <td>{{ product.supplier.name }}</td>
+        <td>{{ product.price }}</td>
+        <td>{{ product.stock_quantity }}</td>
+        <td>{{ product.minimum_stock }}</td>
+        <td>{{ product.barcode }}</td>
+        <td>
+          <a class="button" href="{% url 'admin-product-edit' product.id %}">Edit</a>
+          <a class="button danger" href="{% url 'admin-product-delete' product.id %}">Delete</a>
+          <small>({{ product.order_details.all|length }} order{% if product.order_details.all|length != 1 %}s{% endif %})</small>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="9">No products found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
